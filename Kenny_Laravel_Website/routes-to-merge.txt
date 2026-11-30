@@ -1,0 +1,14 @@
+Add the following route to your existing routes/web.php, before any catch-all route.
+
+\Illuminate\Support\Facades\Route::get('/kenny-design-preview', function () {
+    return view('kenny.home');
+});
+
+After checking the design, replace the existing GET / homepage route with this route.
+Keep a copy of the original homepage route for rollback.
+
+\Illuminate\Support\Facades\Route::get('/', function () {
+    return view('kenny.home');
+});
+
+Use one homepage GET route. Keep any existing route name that other parts of your application use.
